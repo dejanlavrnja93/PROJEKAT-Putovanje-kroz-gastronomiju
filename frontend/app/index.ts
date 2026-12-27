@@ -1,34 +1,26 @@
-const loginLink = document.querySelector('#login') as HTMLElement;
-const logoutLink = document.querySelector('#logout') as HTMLElement;
+const loginLink = document.querySelector<HTMLElement>('#login');
+const logoutLink = document.querySelector<HTMLElement>('#logout');
 
-function setUserLoginState(isLoggedIn: boolean) {
-    if (isLoggedIn) {
-        loginLink.style.display = 'none';
-        logoutLink.style.display = 'block';
-    } else {
-        loginLink.style.display = 'block';
-        logoutLink.style.display = 'none';
+function setUserLoginState(isLoggedIn: boolean): void {
+    if (!loginLink || !logoutLink) {
+        return;
     }
+    loginLink.style.display = isLoggedIn ? 'none' : 'block';
+    logoutLink.style.display = isLoggedIn ? 'block' : 'none';
 }
 
-function handleLogout() {
+function handleLogout(): void{
     localStorage.removeItem('username');
     localStorage.removeItem('role');
+    localStorage.removeItem('userId');
     setUserLoginState(false);
 }
 
-function checkLoginStatus() {
+function checkLoginStatus(): void{
     const username = localStorage.getItem('username');
-    if (username) {
-        setUserLoginState(true);
-    } else {
-        setUserLoginState(false);
-    }
+    setUserLoginState(Boolean(username));
 }
 
-const logoutElement = document.querySelector('#logout');
-if (logoutElement) {
-    logoutElement.addEventListener('click', handleLogout);
-}
+logoutLink?.addEventListener('click', handleLogout);
 
 checkLoginStatus();

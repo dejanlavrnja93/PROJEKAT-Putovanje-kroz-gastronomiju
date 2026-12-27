@@ -1,12 +1,15 @@
 import { UserService } from "../../services/user.service";
 
-const userServices = new UserService();
-const loginLink = document.querySelector('#login') as HTMLElement;
-const logoutLink = document.querySelector('#logout') as HTMLElement;
-const submitButton = document.querySelector("#submit") as HTMLElement;
+const userService = new UserService();
+const loginLink = document.querySelector<HTMLElement>('#login');
+const logoutLink = document.querySelector<HTMLElement>('#logout');
+const submitButton = document.querySelector<HTMLElement>("#submit");
 
-function setUserLoginState(isLoggedIn: boolean) {
-    if (isLoggedIn) {
+function setUserLoginState(isLoggedIn: boolean): void {
+    if (!loginLink || !logoutLink){
+        return;
+    }
+    if(isLoggedIn) {
         loginLink.style.display = 'none';
         logoutLink.style.display = 'block';
     } else {
@@ -27,6 +30,7 @@ function handleLogin(event: Event) {
         .then((user) => {
             localStorage.setItem('username', user.username);
             localStorage.setItem('role', user.role);
+            localStorage.setItem('userId', String(user.id));
             setUserLoginState(true);
         })
         .catch((error) => {
@@ -34,19 +38,16 @@ function handleLogin(event: Event) {
         });
 }
 
-function handleLogout() {
+function handleLogout(): void {
     localStorage.removeItem('username');
     localStorage.removeItem('role');
+    localStorage.removeItem('userId');
     setUserLoginState(false);
 }
 
-function checkLoginStatus() {
+function checkLoginStatus(): void {
     const username = localStorage.getItem('username');
-    if (username) {
-        setUserLoginState(true);
-    } else {
-        setUserLoginState(false);
-    }
+    setUserLoginState(Boolean(username));
 }
 
 if (submitButton) {
