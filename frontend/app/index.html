@@ -3,18 +3,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Putovanje kroz gastronomiju</title>
-    <link rel="stylesheet" href="index.scss">
-    <script type="module" src="index.ts"></script>
+    <title>Prijava</title>
+    <link rel="stylesheet" href="/users/pages/login/login.scss">
+    <script type="module" src="/users/pages/login/login.ts"></script>
 </head>
 <body>
     <nav class="navbar">
         <ul class="nav-list">
-            <li class="nav-item"><a href="index.html">Početna</a></li>
-            <li class="nav-item" id="login"><a href="users/pages/login/login.html">Prijava</a></li>
-            <li class="nav-item"><a href="tours/pages/my-tours/my-tours.html">Moje ture</a></li>
-            <li class="nav-item" id="logout"><a href="index.html">Odjava</a></li>
+            <li class="nav-item"><a href="/index.html">Početna</a></li>
+            <li class="nav-item" id="login"><a href="/users/pages/login/login.html">Prijava</a></li>
+            <li class="nav-item" id="logout"><a href="/index.html">Odjava</a></li>
         </ul>
     </nav>
+    <div id="loginForm">
+        <form>
+            <label for="username">Korisničko ime:</label>
+            <input type="text" id="username" name="username" required>
+
+            <label for="password">Lozinka:</label>
+            <input type="password" id="password" name="password" required>
+
+            <button type="submit" id="submit">Prijavi se</button>
+        </form>
+    </div>
 </body>
 </html>

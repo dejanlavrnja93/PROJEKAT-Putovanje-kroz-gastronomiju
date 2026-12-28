@@ -101,5 +101,10 @@ async function loadTours(): Promise<void> {
             : 'Greška pri učitavanju tura.';
     }
 }
+document.querySelector('#logout')?.addEventListener('click', () => {
+    localStorage.removeItem('username');
+    localStorage.removeItem('role');
+    localStorage.removeItem('userId');
+});
 
 loadTours();

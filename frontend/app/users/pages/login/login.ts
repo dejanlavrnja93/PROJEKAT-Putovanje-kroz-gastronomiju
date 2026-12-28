@@ -32,6 +32,9 @@ function handleLogin(event: Event) {
             localStorage.setItem('role', user.role);
             localStorage.setItem('userId', String(user.id));
             setUserLoginState(true);
+            if (user.role === 'vodic') {
+                window.location.href = "/tours/pages/my-tours/my-tours.html";
+            }
         })
         .catch((error) => {
             console.error('Login failed', error.message);
@@ -51,7 +54,7 @@ function checkLoginStatus(): void {
 }
 
 if (submitButton) {
-    submitButton.addEventListener("click", handleLogin);
+    document.querySelector("form")?.addEventListener("submit", handleLogin);
 }
 
 const logoutElement = document.querySelector('#logout');
