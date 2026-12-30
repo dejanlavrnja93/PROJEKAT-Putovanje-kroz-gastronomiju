@@ -107,6 +107,24 @@
             filter: none;
             transform: none;
         }
+        &.is-loading::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 14px;
+            width: 16px;
+            height: 16px;
+            border: 2px solid #d9d9d9;
+            border-top-color: #079cf2;
+            border-radius: 50%;
+            animation: save-spin 0.7s linear infinite;
+        }
+
+        @keyframes save-spin {
+            to {
+            transform: translateY(-50%) rotate(360deg);
+            }
+        }
     }
 
     a {

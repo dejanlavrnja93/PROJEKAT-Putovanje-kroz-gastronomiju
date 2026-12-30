@@ -83,6 +83,7 @@ form.addEventListener('submit', async (event) => {
 
     try {
         saveButton.disabled = true;
+        saveButton.classList.add('is-loading');
 
         currentTour = await toursService.update(tourId, {
             name,
@@ -102,6 +103,8 @@ form.addEventListener('submit', async (event) => {
         message.textContent = error instanceof Error
             ? error.message
             : 'Greška pri izmeni ture.';
+    }finally{
+        saveButton.classList.remove('is-loading');
     }
 });
 
