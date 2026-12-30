@@ -10,9 +10,11 @@ const nameInput = document.querySelector<HTMLInputElement>('#name');
 const descriptionInput = document.querySelector<HTMLTextAreaElement>('#description');
 const dateTimeInput = document.querySelector<HTMLInputElement>('#dateTime');
 const maxGuestsInput = document.querySelector<HTMLInputElement>('#maxGuests');
+const saveButton = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
+const statusInput = document.querySelector<HTMLSelectElement>('#status');
 
 if (!form || !message || !nameInput || !descriptionInput ||
-    !dateTimeInput || !maxGuestsInput) {
+    !dateTimeInput || !maxGuestsInput || !saveButton || !statusInput) {
     throw new Error('Forma za izmenu ture nije pronađena.');
 }
 
@@ -45,6 +47,7 @@ async function loadTour(): Promise<void> {
         descriptionInput!.value = tour.description;
         dateTimeInput!.value = formatDateTime(tour.dateTime);
         maxGuestsInput!.value = String(tour.maxGuests);
+        statusInput!.value = tour.status ?? 'u pripremi'
 
         currentTour = tour;
         message!.textContent = '';
@@ -79,18 +82,23 @@ form.addEventListener('submit', async (event) => {
     }
 
     try {
+        saveButton.disabled = true;
+
         currentTour = await toursService.update(tourId, {
             name,
             description,
             dateTime,
             maxGuests,
             guideId: currentTour.guideId,
-            status: currentTour.status,
+            status: statusInput.value,
             keyPoints: currentTour.keyPoints
         });
 
         message.textContent = 'Izmene su uspešno sačuvane.';
     } catch (error) {
+        if(saveButton){
+            saveButton.disabled = false;
+        }
         message.textContent = error instanceof Error
             ? error.message
             : 'Greška pri izmeni ture.';

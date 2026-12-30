@@ -32,7 +32,8 @@
         }
 
         input,
-        textarea {
+        textarea,
+        select {
             width: 100%;
             box-sizing: border-box;
             padding: 10px 12px;
@@ -53,6 +54,7 @@
     }
 
     button {
+        position: relative;
         width: 100%;
         padding: 12px;
         border: none;
@@ -62,9 +64,48 @@
         font: inherit;
         font-weight: 600;
         cursor: pointer;
+        transition:
+            background-color 0.2s ease,
+            transform 0.2s ease,
+            filter 0.2s ease;
 
-        &:hover {
-            background-color: #286541;
+        &:hover:not(:disabled),
+        &:focus-visible:not(:disabled){
+            filter : brightness(1.22);
+            transform:scale(1.02);
+        }
+        &::after {
+        content: attr(data-tooltip);
+        position: absolute;
+        left: 50%;
+        bottom: calc(100% + 8px);
+        z-index: 1;
+        width: max-content;
+        max-width: 280px;
+        padding: 8px 12px;
+        border-radius: 6px;
+        background-color: #234b36;
+        color: #fff;
+        font-size: 0.875rem;
+        font-weight: 400;
+        opacity: 0;
+        pointer-events: none;
+        transform: translate(-50%, 4px);
+        transition:
+            opacity 0.2s ease 1.5s,
+            transform 0.2s ease 1.5s;
+        }
+        &:hover:not(:disabled)::after,
+        &:focus-visible:not(:disabled)::after {
+            opacity: 1;
+            transform: translate(-50%, 0);
+        }
+        &:disabled {
+            background-color: #999;
+            color: #eee;
+            cursor: not-allowed;
+            filter: none;
+            transform: none;
         }
     }
 

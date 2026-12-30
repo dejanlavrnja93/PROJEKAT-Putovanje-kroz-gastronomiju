@@ -52,7 +52,15 @@
                 >
             </div>
 
-            <button type="submit">Sačuvaj izmene</button>
+            <div class="form-group">
+                <label for="status">Status ture</label>
+                <select id="status" name="status" required>
+                    <option value="u pripremi">U pripremi</option>
+                    <option value="objavljeno">Objavljeno</option>
+                </select>
+            </div>
+
+            <button type="submit" data-tooltip="Kliknite da sačuvate izmene ture">Sačuvaj izmene</button>
 
             <a href="../my-tours/my-tours.html">Nazad na moje ture</a>
 
