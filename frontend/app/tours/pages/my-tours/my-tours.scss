@@ -1,0 +1,108 @@
+@use '../../../styles/global';
+
+.my-tours-page {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 24px;
+
+    h1 {
+        color: #234b36;
+    }
+
+    .create-tour-link {
+        display: inline-block;
+        padding: 10px 16px;
+        margin: 16px 0;
+        background-color: #368357;
+        color: white;
+        text-decoration: none;
+        border-radius: 6px;
+
+        &:hover {
+            background-color: #286541;
+        }
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+    }
+
+    th,
+    td {
+        padding: 12px;
+        border: 1px solid #ddd;
+        text-align: left;
+    }
+
+    th {
+        background-color: #234b36;
+        color: white;
+    }
+
+    tbody tr:nth-child(even) {
+        background-color: #f5f5f5;
+    }
+
+    button {
+        padding: 8px 12px;
+        margin: 4px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+    }
+
+    .edit-button {
+        background-color: #368357;
+        color: white;
+    }
+
+    .delete-button {
+        background-color: #c0392b;
+        color: white;
+    }
+
+    #tours-message {
+        margin-top: 12px;
+    }
+}
+.edit-button,
+.delete-button {
+    display: inline-block;
+    box-sizing: border-box;
+    min-width: 80px;
+    margin: 0 4px;
+    padding: 8px 14px;
+    border: none;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+    vertical-align: middle;
+    cursor: pointer;
+}
+
+.edit-button {
+    background-color: #ffc107;
+    color: #212529;
+
+    &:hover {
+        background-color: #e0a800;
+    }
+}
+
+.delete-button {
+    background-color: #dc3545;
+    color: #fff;
+
+    &:hover {
+        background-color: #bb2d3b;
+    }
+}
+
+#tours-list td:last-child {
+    white-space: nowrap;
+}

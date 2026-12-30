@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moje ture | Putovanje kroz gastronomiju</title>
+    <link rel="stylesheet" href="./my-tours.scss">
+    <script type="module" src="./my-tours.ts"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <ul class="nav-list">
+            <li class="nav-item"><a href="/index.html">Home</a></li>
+            <li class="nav-item" id="logout"><a href="/index.html">Odjava</a></li>
+        </ul>
+    </nav>
+    <main class="my-tours-page">
+        <h1>Moje ture</h1>
+        <p>Pregled svih tura koje ste kreirali.</p>
+        <a href="../create-tour/create-tour.html" class="create-tour-link">Kreiraj novu turu</a>
+        <p id="tours-message" aria-live="polite"></p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Naziv ture</th>
+                    <th>Opis</th>
+                    <th>Datum i vreme</th>
+                    <th>Broj turista</th>
+                    <th>Status</th>
+                    <th>Akcije</th>
+                </tr>
+            </thead>
+            <tbody id="tours-list">
+                <!-- Liste tura će biti dinamički generisane ovde -->
+            </tbody>
+        </table>
+    </main>
+</body>
+</html>

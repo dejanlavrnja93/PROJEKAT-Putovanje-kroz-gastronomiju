@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="sr-Latn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kreiranje ture | Putovanje kroz gastronomiju</title>
+    <link rel="stylesheet" href="./create-tour.scss">
+    <script type="module" src="./create-tour.ts"></script>
+</head>
+<body>
+    <main class="create-tour-page">
+        <h1>Kreiranje nove ture</h1>
+        <p>Popunite formu ispod za kreiranje nove ture.</p>
+
+        <form id="create-tour-form">
+            <div class="form-group">
+            <label for="name">Naziv ture:</label>
+            <input type="text" id="name" name="name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="description">Opis ture:</label>
+                <textarea 
+                id="description" 
+                name="description"
+                rows="5"
+                required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="dateTime">Datum i vreme pocetka:</label>
+                <input 
+                    type="datetime-local" 
+                    id="dateTime" 
+                    name="dateTime" 
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label for="maxGuests">Maksimalan broj turista:</label>
+                <input 
+                    type="number" 
+                    id="maxGuests" 
+                    name="maxGuests" 
+                    min="1"
+                    required>
+            </div>
+
+            <button type="submit">Kreiraj turu</button>
+            <p id="form-message" aria-live="polite"></p>
+        </form>
+        <a href="../my-tours/my-tours.html" class="back-link">Nazad na Moje ture</a>
+    </main>
+</body>
+</html>
